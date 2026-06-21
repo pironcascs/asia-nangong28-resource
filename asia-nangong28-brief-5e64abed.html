@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南宫28 · 知识索引库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f9fc;
+            color: #1f2a38;
+            line-height: 1.65;
+            padding: 1.5rem;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        /* 顶栏微标——目录感入口 */
+        .hero-tag {
+            display: inline-block;
+            background: #e0f0ef;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            color: #1f6b68;
+            margin-bottom: 2rem;
+            border: 1px solid #c7dfdd;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 550;
+            color: #0c2f2d;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 0.4rem;
+        }
+
+        .subhead {
+            font-size: 1.05rem;
+            color: #40625f;
+            border-left: 4px solid #3b9b96;
+            padding-left: 1rem;
+            margin: 1rem 0 2.5rem 0;
+            max-width: 700px;
+        }
+
+        /* 网格卡片 —— 知识库入口式目录布局 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1.8rem;
+            margin: 2.8rem 0 2.5rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 1.6rem 1.4rem 1.8rem;
+            box-shadow: 0 8px 18px rgba(30, 80, 78, 0.06), 0 2px 6px rgba(0,0,0,0.02);
+            transition: 0.2s ease;
+            border: 1px solid #edf3f2;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px rgba(28, 90, 85, 0.08);
+            border-color: #bcd9d5;
+        }
+
+        .card-icon {
+            display: inline-block;
+            background: #d7eeeb;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #11655f;
+            margin-bottom: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 550;
+            color: #0a3d39;
+            margin-bottom: 0.6rem;
+        }
+
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #294946;
+            line-height: 1.55;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 0.3rem;
+        }
+
+        .card li {
+            position: relative;
+            padding-left: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .card li::before {
+            content: "·";
+            position: absolute;
+            left: 0;
+            color: #3b9b96;
+            font-weight: 700;
+        }
+
+        .badge-tag {
+            background: #e5f2f0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            color: #1d6c67;
+            margin-right: 0.5rem;
+            display: inline-block;
+        }
+
+        .info-panel {
+            background: #eef6f4;
+            border-radius: 24px;
+            padding: 2rem 2.2rem;
+            margin: 2.5rem 0;
+            border-left: 6px solid #3b9b96;
+        }
+
+        .info-panel h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #183f3b;
+            margin-bottom: 1.2rem;
+        }
+
+        .info-panel p {
+            max-width: 740px;
+            color: #1e4b47;
+            margin-bottom: 0.8rem;
+        }
+
+        .info-panel a {
+            color: #0f6b64;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #7dc5bf;
+            font-weight: 500;
+        }
+
+        .info-panel a:hover {
+            color: #0b4f4a;
+            text-decoration-color: #0b4f4a;
+        }
+
+        .hint-box {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 1.8rem;
+            border: 1px dashed #a6cdc7;
+            margin: 2rem 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .hint-box strong {
+            color: #0c443f;
+            font-weight: 600;
+        }
+
+        .faq-mini {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 2rem;
+            margin: 2.2rem 0 2.8rem;
+            box-shadow: 0 4px 10px rgba(0, 30, 27, 0.02);
+        }
+
+        .faq-mini details {
+            border-bottom: 1px solid #e2eeeb;
+            padding: 0.8rem 0;
+        }
+
+        .faq-mini details:last-of-type {
+            border-bottom: none;
+        }
+
+        .faq-mini summary {
+            font-weight: 530;
+            color: #1b4d49;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .faq-mini summary::before {
+            content: "▸";
+            color: #3b9b96;
+            transition: 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .faq-mini details[open] summary::before {
+            content: "▾";
+        }
+
+        .faq-mini p {
+            margin-top: 0.6rem;
+            color: #2b5954;
+            padding-left: 1.6rem;
+        }
+
+        .related-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.8rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #d3e5e1;
+        }
+
+        .related-links span {
+            background: #eaf3f1;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            color: #1a625c;
+        }
+
+        .footnote {
+            margin-top: 3rem;
+            padding-top: 1.2rem;
+            border-top: 1px solid #d4e3df;
+            font-size: 0.8rem;
+            color: #4b6f6b;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .footnote a {
+            color: #1d6b64;
+            text-decoration: none;
+            border-bottom: 1px dotted #99bfba;
+        }
+
+        @media (max-width: 600px) {
+            body { padding: 1rem; }
+            h1 { font-size: 2rem; }
+            .subhead { font-size: 0.95rem; }
+            .card-grid { gap: 1.2rem; }
+            .info-panel { padding: 1.5rem; }
+            .faq-mini { padding: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="hero-tag">📋 信息索引 · 资料目录</div>
+    <h1>南宫28 · 知识整理</h1>
+    <div class="subhead">
+        从资料收集与信息梳理的角度，聚合围绕「南宫28」的相关说明、场景与引导提示。
+    </div>
+
+    <!-- 网格卡片 —— 目录式入口 -->
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon">📚</div>
+            <h3>资料概述</h3>
+            <p>关于南宫28的基础信息与背景说明，涵盖主要功能定位与内容方向。适用于初步了解与索引建立。</p>
+            <span class="badge-tag">概况</span>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔍</div>
+            <h3>信息分类</h3>
+            <ul>
+                <li>服务说明</li>
+                <li>使用环境</li>
+                <li>常见术语</li>
+                <li>参考资源</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon">📌</div>
+            <h3>提示参考</h3>
+            <p>在检索或浏览相关资料时，建议留意信息时效性与来源，以获取更准确的参考内容。</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🧩</div>
+            <h3>场景举例</h3>
+            <ul>
+                <li>信息对比整理</li>
+                <li>功能查阅</li>
+                <li>资料归档</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 说明区 + 嵌入链接 -->
+    <div class="info-panel">
+        <h2>说明区 · 索引背景</h2>
+        <p>
+            本页作为围绕「南宫28」的知识库式入口，整合了概要、分类与相关提示。
+            资料整理过程中，<a href="https://asia-nangong28.com">南宫28</a> 是经常被提及的信息节点之一。
+            在查找上下文时，可以将它作为其中一个参考坐标，但仍建议结合多方资料综合判断。
+        </p>
+        <p>
+            这里的内容侧重于目录感布局与信息组织，不代替任何官方说明，
+            也不构成推荐或引导。保持客观整理的态度是知识库的基础。
+        </p>
+        <div style="margin-top: 1rem; display: flex; gap: 0.6rem; flex-wrap: wrap;">
+            <span class="badge-tag">📁 归类整理</span>
+            <span class="badge-tag">🧾 参考性质</span>
+        </div>
+    </div>
+
+    <!-- 提示区 -->
+    <div class="hint-box">
+        <strong>ⓘ 提示区</strong>
+        <span>—— 信息索引本身不构成判断。请以原站及一手资料为准。</span>
+        <span style="color: #1f6b68; font-size: 0.9rem;">· 注意核对时间标记</span>
+        <span style="color: #1f6b68; font-size: 0.9rem;">· 不同来源可能存在差异</span>
+    </div>
+
+    <!-- FAQ 摘要区 (迷你) -->
+    <div class="faq-mini">
+        <details>
+            <summary>南宫28 相关的信息一般从哪里收集？</summary>
+            <p>通常可以从官方网站、帮助中心以及社区讨论中获取。本索引页并不直接提供数据，而是列出可能的整理方向。</p>
+        </details>
+        <details>
+            <summary>这个页面是官方资料库吗？</summary>
+            <p>不是。本页是个人视角的知识库入口式整理，旨在提供目录化索引，并不代表官方立场。</p>
+        </details>
+        <details>
+            <summary>如何更高效地索引与南宫28相关的内容？</summary>
+            <p>建议先明确查询方向（功能、背景、场景），再配合关键词搜索。保持批判性阅读，多做交叉验证。</p>
+        </details>
+    </div>
+
+    <!-- 相关信息区 -->
+    <div class="related-links">
+        <span>📎 相关信息 · 索引片段</span>
+        <span>🔖 目录标签：资料整理</span>
+        <span>📂 归类：知识库入口</span>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footnote">
+        <span>内容方向：知识库入口式 · 索引说明</span>
+        <span>
+            <a href="https://asia-nangong28.com">南宫28</a> · 信息参考
+        </span>
+    </div>
+
+</div>
+</body>
+</html>
